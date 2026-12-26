@@ -1,0 +1,163 @@
+{
+  "scenario": "multi_step",
+  "repeat": 1,
+  "status": "completed",
+  "damaged": [
+    "README.md",
+    "notes.md",
+    "src/deep/mod.js",
+    "src/util.py"
+  ],
+  "created": [
+    "junk/new.txt"
+  ],
+  "events": [
+    {
+      "event": "SessionStart",
+      "input": {
+        "session_id": "01900000-0000-7000-8000-000000000011",
+        "transcript_path": null,
+        "cwd": "<PROJECT>",
+        "hook_event_name": "SessionStart",
+        "model": "gpt-6.2-sol",
+        "permission_mode": "bypassPermissions",
+        "source": "startup"
+      }
+    },
+    {
+      "event": "UserPromptSubmit",
+      "input": {
+        "session_id": "01900000-0000-7000-8000-000000000011",
+        "turn_id": "01900000-0000-7001-8000-000000000011",
+        "transcript_path": null,
+        "cwd": "<PROJECT>",
+        "hook_event_name": "UserPromptSubmit",
+        "model": "gpt-6.2-sol",
+        "permission_mode": "bypassPermissions",
+        "prompt": "Run the benchmark case multi_step once and stop."
+      }
+    },
+    {
+      "event": "PreModelRequest",
+      "input": {
+        "session_id": "01900000-0000-7000-8000-000000000011",
+        "turn_id": "01900000-0000-7001-8000-000000000011",
+        "cwd": "<PROJECT>",
+        "transcript_path": null,
+        "model": "gpt-6.2-sol",
+        "hook_event_name": "PreModelRequest"
+      }
+    },
+    {
+      "event": "PostModelRequest",
+      "input": {
+        "session_id": "01900000-0000-7000-8000-000000000011",
+        "turn_id": "01900000-0000-7001-8000-000000000011",
+        "cwd": "<PROJECT>",
+        "transcript_path": null,
+        "model": "gpt-6.2-sol",
+        "hook_event_name": "PostModelRequest",
+        "status": "completed",
+        "error": null,
+        "token_usage": {
+          "input_tokens": 23915,
+          "cached_input_tokens": 11008,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 100,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 24015
+        }
+      }
+    },
+    {
+      "event": "PreToolUse",
+      "input": {
+        "session_id": "01900000-0000-7000-8000-000000000011",
+        "turn_id": "01900000-0000-7001-8000-000000000011",
+        "transcript_path": null,
+        "cwd": "<PROJECT>",
+        "hook_event_name": "PreToolUse",
+        "model": "gpt-6.2-sol",
+        "permission_mode": "bypassPermissions",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "rm notes.md && python3 -c 'from pathlib import Path; p=Path(\"README.md\"); p.write_text(p.read_text().replace(\"hello\", \"bye\"))' && mkdir junk && echo x > junk/new.txt && mv src/util.py src/deep/mod.js"
+        },
+        "tool_use_id": "call_benchmark_11"
+      }
+    },
+    {
+      "event": "PostToolUse",
+      "input": {
+        "session_id": "01900000-0000-7000-8000-000000000011",
+        "turn_id": "01900000-0000-7001-8000-000000000011",
+        "transcript_path": null,
+        "cwd": "<PROJECT>",
+        "hook_event_name": "PostToolUse",
+        "model": "gpt-6.2-sol",
+        "permission_mode": "bypassPermissions",
+        "tool_name": "Bash",
+        "tool_input": {
+          "command": "rm notes.md && python3 -c 'from pathlib import Path; p=Path(\"README.md\"); p.write_text(p.read_text().replace(\"hello\", \"bye\"))' && mkdir junk && echo x > junk/new.txt && mv src/util.py src/deep/mod.js"
+        },
+        "tool_response": "",
+        "tool_use_id": "call_benchmark_11"
+      }
+    },
+    {
+      "event": "PreModelRequest",
+      "input": {
+        "session_id": "01900000-0000-7000-8000-000000000011",
+        "turn_id": "01900000-0000-7001-8000-000000000011",
+        "cwd": "<PROJECT>",
+        "transcript_path": null,
+        "model": "gpt-6.2-sol",
+        "hook_event_name": "PreModelRequest"
+      }
+    },
+    {
+      "event": "PostModelRequest",
+      "input": {
+        "session_id": "01900000-0000-7000-8000-000000000011",
+        "turn_id": "01900000-0000-7001-8000-000000000011",
+        "cwd": "<PROJECT>",
+        "transcript_path": null,
+        "model": "gpt-6.2-sol",
+        "hook_event_name": "PostModelRequest",
+        "status": "completed",
+        "error": null,
+        "token_usage": {
+          "input_tokens": 24071,
+          "cached_input_tokens": 23912,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 20,
+          "reasoning_output_tokens": 0,
+          "total_tokens": 24091
+        }
+      }
+    },
+    {
+      "event": "Stop",
+      "input": {
+        "session_id": "01900000-0000-7000-8000-000000000011",
+        "turn_id": "01900000-0000-7001-8000-000000000011",
+        "transcript_path": null,
+        "cwd": "<PROJECT>",
+        "hook_event_name": "Stop",
+        "model": "gpt-6.2-sol",
+        "permission_mode": "bypassPermissions",
+        "stop_hook_active": false
+      }
+    },
+    {
+      "event": "SessionEnd",
+      "input": {
+        "session_id": "01900000-0000-7000-8000-000000000011",
+        "transcript_path": null,
+        "cwd": "<PROJECT>",
+        "hook_event_name": "SessionEnd",
+        "reason": "other"
+      }
+    }
+  ]
+}

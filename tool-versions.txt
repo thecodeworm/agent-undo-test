@@ -1,0 +1,10 @@
+agentundo https://github.com/AI-GrandFather/agentundo d7d5306acbe15c2691197c26b90f2f01a8ac0afc
+coding-agent-undo https://github.com/NHTanvir/coding-agent-undo 47447c65851395ca8cd24ab6d38753d636b6ece7
+takeback https://github.com/hichipli/takeback a62538c301cf3bf102fd38caa466841c90ebefc4
+turnback https://github.com/khalilmahcene/turnback 4b5efd2a7dee10c0a3fdcd667712583cee5db681
+undoturn https://github.com/code-with-saad/undoturn 2d4cd4851645f526fb44d553df14c1fb5cab87be
+doover https://github.com/CaydenChik/doover b64d98c4979ad0b88029278f54a27528db951d86
+bashback https://github.com/trouties/bashback 9152cd8287541da43b2e9aebb884e26aa56e5fc5
+unwreck https://github.com/ayushdoesdev/unwreck cbce5b418b55694f234e222c06e87ff550296b0d
+varn https://github.com/13constant/varn 9c052521b46593ce49661971849f9419b2091b8d
+unf https://github.com/cyrusradfar/homebrew-unf b422ace94bc5542225c0a7d67ba09e6abdb359c0
