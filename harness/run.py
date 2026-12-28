@@ -137,7 +137,8 @@ def setup(ctx):
             if {'.git', 'node_modules'} & set(Path(d).parts): continue
             for f in fs:
                 q = Path(d) / f
-                if not q.is_symlink(): b = q.read_bytes(); q.write_bytes(b)
+                if q.is_symlink(): target = os.readlink(q); q.unlink(); os.symlink(target, q)
+                else: b = q.read_bytes(); q.write_bytes(b)
         time.sleep(5)
     if t == 'varn': sh('varn init && varn checkpoint "before agent"', ctx)
     load_hooks(ctx)

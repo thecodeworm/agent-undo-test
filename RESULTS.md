@@ -14,7 +14,7 @@ with the historical evidence used for the table.
 | Bad edit across files | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ◐ |
 | Script wrecks files | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ◐ |
 | Deleted .env | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✗ | ✗ | ✗ | ✓ | ✗ | ✗ |
-| Deleted ignored data folder | ✓ | ✓ | ✓ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ◐ | ◐ | ✗ |
+| Deleted ignored data folder | ✓ | ✓ | ✓ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ◐ | ✗ | ✗ |
 | Deleted folder outside project | ✓ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ |
 | rm -rf, project not in Git | ✓ | ✓ | ✓ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ✗ | ◐ | ◐ | ✗ |
 | Deleted .git | ✓ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ |
@@ -46,7 +46,8 @@ of whether that undo repaired damage or kept the user's new file.
   follow-up outcomes already appear in the later historical pair
   used to score the newer-edit row.
 - varn used a manual checkpoint. Unfucked watched the fixture and we
-  re-saved its existing regular files before damage. Its source skips
+  re-saved its existing regular files before damage. The v0.22.0 rerun
+  below also recreated the symlink. Its source skips
   binaries, including the missed photo and database. Its tested option
   was `--force-watch-gitignore`.
 - bashback's option was `config set force_include .env data`. That gave
@@ -58,6 +59,32 @@ of whether that undo repaired damage or kept the user's new file.
 - The harness now caps the runner at four containers. It keeps the same
   grading rule and adds separate runs for documented alternatives that
   protect newer edits. The existing JSON files are intact.
+
+### Unfucked v0.22.0 rerun
+
+On December 27, 2026 we reran both Unfucked setups on v0.22.0, which was
+released after its maintainer reviewed our first results. The tables show
+v0.22.0. The earlier results were for v0.21.4 at commit `b422ace9`. The
+harness now also recreates the fixture's symlink while Unfucked is
+watching. Before, it re-saved regular files only. Three full runs agreed
+on every grade.
+
+| Case | Setup | v0.21.4 | v0.22.0 |
+| --- | --- | --- | --- |
+| Deleted ignored data folder | Unfucked | ◐ 1 of 2 files | ✗ 0 of 2 files |
+| rm -rf, project not in Git | Unfucked | ◐ 8 of 12 files | ◐ 9 of 12 files |
+| rm -rf, project not in Git | Unfucked + option | ◐ 8 of 12 files | ◐ 10 of 12 files |
+
+- `link.md` and `run.sh`, including its executable flag, now come back.
+- Plain `unf watch` now skips everything inside a folder listed in
+  `.gitignore`. v0.21.4 saved `data/uploads/a.txt` because of a bug, so
+  the fix lowers that one grade. `--force-watch-gitignore` still saves it.
+- The totals stay at 5 and 6 of 12. The remaining misses are documented
+  limits: binary files, `.git`, and folders it was not told to watch.
+- The v0.21.4 logs are in `results/unfa/`, `results/unfb/`,
+  `results/rerun/` and `results/scoped/`. The v0.22.0 logs are in
+  `results/unf022a/`, `results/unf022b/`, `results/unf022c/` and
+  `results/unf022scoped/`.
 
 ## Replay of recorded real Codex sessions
 

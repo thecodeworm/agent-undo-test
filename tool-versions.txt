@@ -7,4 +7,4 @@ doover https://github.com/CaydenChik/doover b64d98c4979ad0b88029278f54a27528db95
 bashback https://github.com/trouties/bashback 9152cd8287541da43b2e9aebb884e26aa56e5fc5
 unwreck https://github.com/ayushdoesdev/unwreck cbce5b418b55694f234e222c06e87ff550296b0d
 varn https://github.com/13constant/varn 9c052521b46593ce49661971849f9419b2091b8d
-unf https://github.com/cyrusradfar/homebrew-unf b422ace94bc5542225c0a7d67ba09e6abdb359c0
+unf https://github.com/cyrusradfar/homebrew-unf 785adb85869fb14a6e31aa6a6de49ae9ed384802

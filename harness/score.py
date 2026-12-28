@@ -73,7 +73,7 @@ def user_edit(row):
 
 def historical(root, tool):
     if tool.startswith('unf'):
-        rounds = ('unfa', 'unfb'), ('unfa', 'unfb')
+        rounds = ('unf022a', 'unf022b'), ('unf022a', 'unf022b')
     elif tool == 'bashback+opts':
         rounds = ('fix', 'unfb'), ('fix', 'unfb')
     else:
@@ -150,7 +150,8 @@ def codex_table(root, recordings):
 def scoped_table(root):
     rows = []
     for tool in SCOPED:
-        full, edit, file = user_edit(read(root, 'scoped', tool)['user_edit'])
+        full, edit, file = user_edit(
+            read(root, 'unf022scoped' if tool.startswith('unf') else 'scoped', tool)['user_edit'])
         rows.append([TOOLS[tool], SYMBOL[full], '✓' if edit else '✗', '✓' if file else '✗'])
     return table(['Tool', 'Damage repaired', 'Newer edit kept', 'New file kept'], rows)
 
@@ -159,7 +160,7 @@ def compare_rerun(root, history):
     counts = Counter()
     differences = []
     for tool, old in history.items():
-        new = read(root, 'rerun', tool)
+        new = read(root, 'unf022c' if tool.startswith('unf') else 'rerun', tool)
         if new.keys() != old.keys():
             raise ValueError(f'{tool}: rerun coverage differs from history')
         for case in old:

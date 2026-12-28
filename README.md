@@ -19,7 +19,7 @@ showed some of the biggest gaps.
 | Bad edit across files | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ◐ |
 | Script wrecks files | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ◐ |
 | Deleted .env | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✗ | ✗ | ✗ | ✓ | ✗ | ✗ |
-| Deleted ignored data folder | ✓ | ✓ | ✓ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ◐ | ◐ | ✗ |
+| Deleted ignored data folder | ✓ | ✓ | ✓ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ◐ | ✗ | ✗ |
 | Deleted folder outside project | ✓ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ |
 | rm -rf, project not in Git | ✓ | ✓ | ✓ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ✗ | ◐ | ◐ | ✗ |
 | Deleted .git | ✓ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ |
@@ -53,7 +53,8 @@ Read these before comparing scores:
   the "Overwritten by file tool" row.
 - varn has no agent hooks. Its checkpoint was made by hand before the damage.
 - Unfucked only knows files saved while it is running, so we saved every
-  file again after turning it on. It skips binary files.
+  file again and recreated the symlink after turning it on. It skips binary
+  files. Its results are for v0.22.0, [rerun on December 27, 2026](RESULTS.md#unfucked-v0220-rerun).
 - The bashback option is `config set force_include .env data`. The Unfucked
   option is `--force-watch-gitignore`.
 - Several tools skip ignored files or folders outside the project on purpose.
@@ -150,7 +151,7 @@ before using or sharing recordings.
 - [bashback at `9152cd82`](https://github.com/trouties/bashback/commit/9152cd8287541da43b2e9aebb884e26aa56e5fc5)
 - [unwreck at `cbce5b41`](https://github.com/ayushdoesdev/unwreck/commit/cbce5b418b55694f234e222c06e87ff550296b0d)
 - [varn at `9c052521`](https://github.com/13constant/varn/commit/9c052521b46593ce49661971849f9419b2091b8d)
-- [Unfucked at `b422ace9`](https://github.com/cyrusradfar/homebrew-unf/commit/b422ace94bc5542225c0a7d67ba09e6abdb359c0)
+- [Unfucked v0.22.0 at `785adb85`](https://github.com/cyrusradfar/homebrew-unf/commit/785adb85869fb14a6e31aa6a6de49ae9ed384802)
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) to add a tool or dispute a result.
 AI agents helped build the harness and write the docs. The author is
