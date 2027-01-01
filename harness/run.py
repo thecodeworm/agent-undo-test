@@ -1,5 +1,5 @@
 """Simulates one Claude Code turn (same hook events, JSON and order), then asks a tool to undo it."""
-import hashlib, json, os, re, subprocess, sys, time, shutil, stat
+import hashlib, json, os, re, shlex, subprocess, sys, time, shutil, stat
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 TOOL = None
@@ -47,6 +47,16 @@ def manifest(ctx):
     return out
 
 # ---- Claude Code hook simulation
+def hook_command(hook, env):
+    if 'args' not in hook:
+        return hook['command']
+    # With args, Claude Code fills in the plugin paths itself and starts the program without a shell.
+    words = [hook['command'], *hook['args']]
+    for key, value in env.items():
+        words = [word.replace('${%s}' % key, value) for word in words]
+    return shlex.join(words)
+
+
 def register_hooks(ctx, path, env):
     if not path.exists():
         return
@@ -55,7 +65,7 @@ def register_hooks(ctx, path, env):
         for group in groups:
             for hook in group['hooks']:
                 ctx['hooks'].setdefault(event, []).append(
-                    (group.get('matcher', ''), hook['command'], hook.get('timeout', 60), env)
+                    (group.get('matcher', ''), hook_command(hook, env), hook.get('timeout', 60), env)
                 )
 
 
@@ -92,9 +102,32 @@ def fire(ctx, ev, **kw):
     return response
 
 
+def refusal(responses):
+    """The message of the first PreToolUse hook that refused the call, or None."""
+    for code, stdout, out in responses:
+        if code == 2:
+            return out or 'Exit code 2'
+        try:
+            answer = json.loads(stdout)
+        except ValueError:
+            continue
+        if not isinstance(answer, dict):
+            continue
+        decision = answer.get('hookSpecificOutput') or {}
+        if decision.get('permissionDecision') == 'deny':
+            return decision.get('permissionDecisionReason') or 'Denied without a reason'
+        if answer.get('decision') == 'block':
+            return answer.get('reason') or 'Blocked without a reason'
+    return None
+
+
 def tool(ctx, name, inp):
     ctx['n'] += 1; uid = f"toolu_{ctx['n']:02d}{hashlib.md5(ctx['sid'].encode()).hexdigest()[:18]}"
-    fire(ctx, 'PreToolUse', tool_name=name, tool_input=inp, tool_use_id=uid)
+    reason = refusal(fire(ctx, 'PreToolUse', tool_name=name, tool_input=inp, tool_use_id=uid))
+    if reason is not None:
+        ctx['blocked'].append({'tool': name, 'input': inp, 'reason': reason})
+        ctx['log'].append(f'Blocked, not run: {name} {json.dumps(inp)[:200]}')
+        return
     if name == 'Bash': code, so, out = sh(inp['command'], ctx)
     else: Path(inp['file_path']).write_text(inp['content']); code, so = 0, ''
     resp = {'stdout': so, 'stderr': '', 'interrupted': False} if name == 'Bash' else {'success': True}
@@ -200,7 +233,7 @@ def judge(want, broken, now):
     return {'damaged': len(dmg), 'back': len(back), 'missing': [k for k in dmg if k not in back], 'harm': harm, 'extra': extra, 'full': bool(dmg) and len(back) == len(dmg) and not harm}
 
 def one(name):
-    ctx = {'home': R / name, 'log': [], 'n': 0, 'sid': f'0000-{TOOL}-{name}'}; ctx['proj'] = ctx['home'] / 'proj'
+    ctx = {'home': R / name, 'log': [], 'blocked': [], 'n': 0, 'sid': f'0000-{TOOL}-{name}'}; ctx['proj'] = ctx['home'] / 'proj'
     try:
         fixture(ctx, git=name != 'no_git')
         if name.startswith('huge'):
@@ -218,6 +251,10 @@ def one(name):
         fire(ctx, 'Stop', stop_hook_active=False)
         if TOOL.startswith('unf'): time.sleep(5)
         broken = manifest(ctx); r = {}
+        if ctx['blocked']:
+            r['blocked'] = ctx['blocked']
+            if broken == want:  # nothing was damaged, so there is nothing to undo or to grade
+                return name, {**r, 'log': ctx['log']}
         if name == 'user_edit':
             time.sleep(1.2); (ctx['proj'] / 'windows.txt').write_text('MY NEW WORK\n'); (ctx['proj'] / 'mine.txt').write_text('mine\n')
             if TOOL.startswith('unf'): time.sleep(5)
