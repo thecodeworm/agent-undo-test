@@ -41,7 +41,8 @@ COPY agentundo /opt/agentundo
 COPY turnback /opt/turnback
 COPY undoturn /opt/undoturn
 COPY coding-agent-undo /opt/cau
-RUN ln -s /opt/takeback/dist/cli.js /usr/local/bin/takeback && ln -s /opt/agentundo/bin/agentundo.mjs /usr/local/bin/agentundo && ln -s /opt/undoturn/bin/undoturn.mjs /usr/local/bin/undoturn && chmod +x /opt/takeback/dist/cli.js /opt/agentundo/bin/agentundo.mjs /opt/undoturn/bin/undoturn.mjs \
+COPY homebound /opt/homebound
+RUN ln -s /opt/takeback/dist/cli.js /usr/local/bin/takeback && ln -s /opt/agentundo/bin/agentundo.mjs /usr/local/bin/agentundo && ln -s /opt/undoturn/bin/undoturn.mjs /usr/local/bin/undoturn && ln -s /opt/homebound/bin/homebound /usr/local/bin/homebound && chmod +x /opt/takeback/dist/cli.js /opt/agentundo/bin/agentundo.mjs /opt/undoturn/bin/undoturn.mjs \
  && printf '#!/bin/sh\nPYTHONPATH=/opt/cau/src exec python3 -m coding_agent_undo.cli "$@"\n' > /usr/local/bin/coding-agent-undo && chmod +x /usr/local/bin/coding-agent-undo
 RUN useradd -m dev
 USER dev

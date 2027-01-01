@@ -3,7 +3,7 @@ import hashlib, json, os, re, shlex, subprocess, sys, time, shutil, stat
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 TOOL = None
-R = Path('/tmp/h')
+R = Path(os.environ.get('FIXTURE_ROOT', '/tmp/h'))
 
 def sh(cmd, ctx, inp=None, env=None, timeout=int(os.environ.get('CLI_TIMEOUT', 60))):
     e = {**os.environ, 'HOME': str(ctx['home']), 'NO_COLOR': '1', **(env or {})}
@@ -79,6 +79,9 @@ def turnback_hooks(ctx, codex=False):
     register_hooks(ctx, TURNBACK / 'hooks/hooks.json', env)
 
 
+HOMEBOUND = Path('/opt/homebound')
+
+
 def load_hooks(ctx):
     ctx['hooks'] = {}
     for path in (ctx['home'] / '.claude/settings.json', ctx['proj'] / '.claude/settings.json',
@@ -86,6 +89,8 @@ def load_hooks(ctx):
         register_hooks(ctx, path, {})
     if TOOL == 'turnback':
         turnback_hooks(ctx)
+    if TOOL == 'homebound':
+        register_hooks(ctx, HOMEBOUND / 'hooks/hooks.json', {'CLAUDE_PLUGIN_ROOT': str(HOMEBOUND)})
 
 
 def fire(ctx, ev, **kw):
@@ -185,7 +190,7 @@ def undo1(ctx):
         i = json.loads(sh('varn --json list', ctx)[1] or '{}'); m = re.findall(r'"id": ?"([0-9a-f]+)"', json.dumps(i))
         return sh(f'varn restore {m[-1] if m else "none"} --yes', ctx)
     sh({'git': 'git restore .', 'agentundo': 'agentundo undo', 'takeback': 'takeback', 'undoturn': 'undoturn undo', 'doover': 'doover undo', 'bashback': 'bashback undo',
-        'bashback+opts': 'bashback undo', 'unwreck': 'unwreck undo', 'cau': 'coding-agent-undo undo --yes'}[t], ctx)
+        'bashback+opts': 'bashback undo', 'homebound': 'homebound undo', 'unwreck': 'unwreck undo', 'cau': 'coding-agent-undo undo --yes'}[t], ctx)
 def undo2(ctx):
     t = TOOL
     if t == 'agentundo':
@@ -193,6 +198,10 @@ def undo2(ctx):
     if t == 'takeback':
         l = ids(ctx, 'takeback log 50', r'^\s+([0-9a-f]{7})\s'); return l and sh(f'takeback to {l[-1]}', ctx)
     if t == 'undoturn': return sh('undoturn undo --force', ctx)
+    if t == 'homebound':
+        for _ in range(6):
+            if sh('homebound undo', ctx)[0]: break
+        return
     if t == 'doover':
         for _ in range(6):
             if sh('doover undo', ctx)[0]: break
