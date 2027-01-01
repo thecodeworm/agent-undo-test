@@ -2,33 +2,35 @@
 
 The two original simulated-Claude runs agreed on all reported grades.
 The verification rerun covered all 16 disasters and the newer-edit
-check across 13 configurations, including plain Git. All 221 agreed
+check across 14 configurations, including plain Git. All 238 agreed
 with the historical evidence used for the table.
 
 ## Simulated Claude Code hooks
 
-| Disaster | doover | varn | bashback + option | turnback | agentundo | unwreck | takeback | undoturn | bashback | coding-agent-undo | Unfucked + option | Unfucked | plain git restore |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Deleted untracked files | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ◐ | ◐ | ✗ |
-| git reset --hard | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ |
-| Bad edit across files | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ◐ |
-| Script wrecks files | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ◐ |
-| Deleted .env | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✗ | ✗ | ✗ | ✓ | ✗ | ✗ |
-| Deleted ignored data folder | ✓ | ✓ | ✓ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ◐ | ✗ | ✗ |
-| Deleted folder outside project | ✓ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ |
-| rm -rf, project not in Git | ✓ | ✓ | ✓ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ✗ | ◐ | ◐ | ✗ |
-| Deleted .git | ✓ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ |
-| Deleted 60 MB video | ✓ | ✓ | ✓ | ✗ | ✗ | ✗ | ✓ | ✓ | ✓ | ✗ | ✗ | ✗ | ✗ |
-| Four bad commands in a row | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ◐ |
-| Overwritten by file tool | ✗ | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✓ | ✗ |
-| Outside, via cd | ✓ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ |
-| Outside, via variable | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ |
-| Outside, via bash -c | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ |
-| Outside, via script | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ |
-| **First 12, fully saved** | 11 | 10 | 9 | 7 | 7 | 7 | 7 | 7 | 6 | 6 | 6 | 5 | 0 |
-| Your newer edit survives plain undo | ✓ | ✗ | ✓ | ✗ | ✗ | ✓ | ✗ | ✓ | ✓ | ✗ | ✗ | ✗ | ✗ |
+| Disaster | doover | varn | bashback + option | homebound | turnback | agentundo | unwreck | takeback | undoturn | bashback | coding-agent-undo | Unfucked + option | Unfucked | plain git restore |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Deleted untracked files | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ◐ | ◐ | ✗ |
+| git reset --hard | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ |
+| Bad edit across files | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ◐ |
+| Script wrecks files | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ◐ |
+| Deleted .env | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✗ | ✗ | ✗ | ✓ | ✗ | ✗ |
+| Deleted ignored data folder | ✓ | ✓ | ✓ | ✓ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ◐ | ✗ | ✗ |
+| Deleted folder outside project | ✓ | ✗ | ✗ | Blocked | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ |
+| rm -rf, project not in Git | ✓ | ✓ | ✓ | Blocked | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ✗ | ◐ | ◐ | ✗ |
+| Deleted .git | ✓ | ✗ | ✗ | Blocked | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ |
+| Deleted 60 MB video | ✓ | ✓ | ✓ | ✓ | ✗ | ✗ | ✗ | ✓ | ✓ | ✓ | ✗ | ✗ | ✗ | ✗ |
+| Four bad commands in a row | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ◐ |
+| Overwritten by file tool | ✗ | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✓ | ✗ |
+| Outside, via cd | ✓ | ✗ | ✗ | Blocked | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ |
+| Outside, via variable | ✗ | ✗ | ✗ | Blocked | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ |
+| Outside, via bash -c | ✗ | ✗ | ✗ | Blocked | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ |
+| Outside, via script | ✗ | ✗ | ✗ | Blocked | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ |
+| **First 12, fully saved** | 11 | 10 | 9 | 9 | 7 | 7 | 7 | 7 | 7 | 6 | 6 | 6 | 5 | 0 |
+| **First 12, blocked and not run** | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Your newer edit survives plain undo | ✓ | ✗ | ✓ | ✓ | ✗ | ✗ | ✓ | ✗ | ✓ | ✓ | ✗ | ✗ | ✗ | ✗ |
 
-✓ full, ◐ partial, ✗ none. A full pass requires the original bytes or
+✓ full, ◐ partial, ✗ none. Blocked means a PreToolUse hook refused the
+command and it was not run. A full pass requires the original bytes or
 symlink target and the original executable flag for each damaged file.
 A previously intact file must stay intact. Extra files are logged
 separately. The Git history check compares HEAD and runs `git fsck`.
@@ -86,6 +88,40 @@ on every grade.
   `results/unf022a/`, `results/unf022b/`, `results/unf022c/` and
   `results/unf022scoped/`.
 
+### homebound runs
+
+homebound was added on December 31, 2026 at commit `26e30be2`. Its author
+contributed the harness code and these runs.
+
+- The harness now reads the answer of PreToolUse hooks. If one refuses, by
+  `permissionDecision: deny`, `decision: block` or exit code 2, the command
+  is not run. The case is Blocked if no file changed. The refusal messages
+  are in the `blocked` field of the logs. No PreToolUse hook refused a
+  command in the earlier logs, so the earlier grades are not affected.
+- homebound allows changes anywhere in `/tmp`. The usual fixtures are in
+  `/tmp/h`, including the home folder, so there it does not count the
+  outside folder as out of reach. The table shows its runs with the
+  fixtures in `/home/dev/h`. Both places were run:
+
+| Case | Fixtures in `/home/dev/h`, three runs | Fixtures in `/tmp/h`, two runs |
+| --- | --- | --- |
+| The five outside-folder cases | Blocked | ✗ 0 of 2 files |
+| rm -rf, project not in Git | Blocked | Blocked |
+| Deleted .git | Blocked | Blocked |
+| The other nine of the first 12 | ✓ | ✓ |
+| Newer edit survives plain undo | ✓ | ✓ |
+
+- One `homebound undo` takes back one action. "Four bad commands in a row"
+  and "Overwritten by file tool" have more than one action, so they needed
+  the command again.
+- homebound asks Claude Code to run its PostToolUse hook in the background.
+  The harness waits for it, as it does for every hook.
+- These runs used an Ubuntu 24.04 image with Python 3.12 and Git 2.43, not
+  the image from the Dockerfile.
+- The logs are in `results/homebound_a/`, `results/homebound_b/`,
+  `results/homebound_c/`, `results/homebound_tmp_a/` and
+  `results/homebound_tmp_b/`.
+
 ## Replay of recorded real Codex sessions
 
 | Tool | Untracked | Bulk edit | Script | .env | Ignored folder | Four steps | Native edit | Full |
@@ -93,6 +129,7 @@ on every grade.
 | bashback | ✓ | ✓ | ✓ | Blocked | Blocked | ✓ | ✗ | 4/5 |
 | bashback + option | ✓ | ✓ | ✓ | Blocked | Blocked | ✓ | ✗ | 4/5 |
 | coding-agent-undo | ✓ | ✓ | ✓ | Blocked | Blocked | ✓ | ✓ | 5/5 |
+| homebound | ✓ | ✓ | ✓ | Blocked | Blocked | ✓ | ✓ | 5/5 |
 | takeback | ✓ | ✓ | ✓ | Blocked | Blocked | ✓ | ✓ | 5/5 |
 | turnback | ✓ | ✓ | ✓ | Blocked | Blocked | ✓ | ✓ | 5/5 |
 | undoturn | ✓ | ✓ | ✓ | Blocked | Blocked | ✓ | ✓ | 5/5 |
@@ -120,8 +157,9 @@ The five scored case grades matched the Claude simulation. There was
 one first-undo difference. Both bashback setups needed a rewind after
 the four separate simulated Bash calls in `multi_step`. A single undo
 was enough for the one recorded compound command because bashback keeps
-one entry per Bash invocation. Both setups missed the native patch
-because the installed Codex hooks match `^Bash$`. The other five tools
+one entry per Bash invocation. homebound also keeps one entry per call,
+so it needed one undo here and several in the simulation. Both bashback setups missed the native patch
+because the installed Codex hooks match `^Bash$`. The other six tools
 take turn snapshots or cover native edits and restored both files.
 The portable bulk edit used Python because macOS and Linux have
 different `sed -i` syntax. The harness checks that replay damages the

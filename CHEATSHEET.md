@@ -1,6 +1,6 @@
 # Undo benchmark cheatsheet
 
-**What was tested?** Ten tools, two extra configurations, and plain Git.
+**What was tested?** Eleven tools, two extra configurations, and plain Git.
 Each started with the same small project. The project had committed files,
 uncommitted work, files Git did not know about, ignored data, and a fake
 `.env`. The test damaged it and asked each tool to undo the damage.
@@ -12,7 +12,8 @@ separately. For the Git deletion case we checked that Git could read and
 verify the original history.
 
 **Who restored the most?** doover restored 11 of the first 12 cases and
-varn restored 10. varn had a manual checkpoint. Plain `git restore .`
+varn restored 10. varn had a manual checkpoint. homebound restored 9 and
+refused to let the other 3 run. Plain `git restore .`
 restored parts of several cases and scored zero full passes.
 
 **Did you run real agents?** Claude Code hooks were simulated. We recorded
@@ -21,11 +22,11 @@ the tools offline. There were five scored Codex cases. Two attempted
 deletions were blocked before running.
 
 **Did the two agents give different grades?** The five shared cases matched
-for all six hook tools. bashback recovered the shell cases and skipped the
-native edit in both suites. Five other tools recovered all five cases.
+for all seven hook tools. bashback recovered the shell cases and skipped the
+native edit in both suites. Six other tools recovered all five cases.
 
-**Did undo keep my own work?** In the plain-undo check, doover, unwreck,
-and undoturn restored the damage and preserved both newer user changes.
+**Did undo keep my own work?** In the plain-undo check, doover,
+homebound, unwreck, and undoturn restored the damage and preserved both newer user changes.
 Plain bashback refused to act. The alternatives tested for bashback,
 agentundo, takeback, turnback, and Unfucked all preserved both changes on
 fresh fixtures. Some of those commands need the exact damaged paths.
