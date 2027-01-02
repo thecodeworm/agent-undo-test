@@ -2,8 +2,14 @@
 
 The two original simulated-Claude runs agreed on all reported grades.
 The verification rerun covered all 16 disasters and the newer-edit
-check across 14 configurations, including plain Git. All 238 agreed
-with the historical evidence used for the table.
+check across 13 configurations, including plain Git. All 221 agreed
+with the historical evidence used for the table. homebound's author
+contributed a third homebound run, and its 17 checks agreed too.
+
+After adding homebound we rebuilt the Dockerfile from the pinned
+sources and reran all 14 configurations, the Codex replay and the
+newer-edit alternatives. No grade changed. Those logs are in
+[`results/verify_pr2/`](results/verify_pr2/).
 
 ## Simulated Claude Code hooks
 
@@ -116,8 +122,9 @@ contributed the harness code and these runs.
   the command again.
 - homebound asks Claude Code to run its PostToolUse hook in the background.
   The harness waits for it, as it does for every hook.
-- These runs used an Ubuntu 24.04 image with Python 3.12 and Git 2.43, not
-  the image from the Dockerfile.
+- The author's runs used an Ubuntu 24.04 image with Python 3.12 and Git
+  2.43, not the image from the Dockerfile. Our rerun used the Dockerfile
+  image, with fixtures in both places, and got the same grades.
 - The logs are in `results/homebound_a/`, `results/homebound_b/`,
   `results/homebound_c/`, `results/homebound_tmp_a/` and
   `results/homebound_tmp_b/`.
