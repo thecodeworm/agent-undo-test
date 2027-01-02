@@ -5,7 +5,7 @@ cd "$(dirname "$0")/.."
 out=${1:?Usage: harness/replay.sh OUTDIR [TOOL ...]}
 shift
 if (( $# == 0 )); then
-    set -- bashback bashback+opts cau takeback turnback undoturn unwreck
+    set -- bashback bashback+opts cau homebound takeback turnback undoturn unwreck
 fi
 mkdir -p "$out"
 for tool in "$@"; do

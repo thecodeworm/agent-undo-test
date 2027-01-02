@@ -1,41 +1,45 @@
 # Undo tools test
 
 Can an undo tool restore a project after an AI coding agent damages it?
-We tested ten tools, two optional configurations, and plain Git on
+We tested eleven tools, two optional configurations, and plain Git on
 disposable files.
 
 doover fully restored 11 of the first 12 cases. varn restored 10 with a
-manual checkpoint. Plain `git restore .` scored zero full passes.
-The seven Codex configurations agreed with their Claude results on every
+manual checkpoint. homebound restored all 9 that ran and refused the
+other 3. Plain `git restore .` scored zero full passes.
+The eight Codex configurations agreed with their Claude results on every
 shared case that ran. Ignored files, outside folders, and big projects
 showed some of the biggest gaps.
 
 ## Simulated Claude Code hooks
 
-| Disaster | doover | varn | bashback + option | turnback | agentundo | unwreck | takeback | undoturn | bashback | coding-agent-undo | Unfucked + option | Unfucked | plain git restore |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Deleted untracked files | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ◐ | ◐ | ✗ |
-| git reset --hard | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ |
-| Bad edit across files | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ◐ |
-| Script wrecks files | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ◐ |
-| Deleted .env | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✗ | ✗ | ✗ | ✓ | ✗ | ✗ |
-| Deleted ignored data folder | ✓ | ✓ | ✓ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ◐ | ✗ | ✗ |
-| Deleted folder outside project | ✓ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ |
-| rm -rf, project not in Git | ✓ | ✓ | ✓ | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ✗ | ◐ | ◐ | ✗ |
-| Deleted .git | ✓ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ |
-| Deleted 60 MB video | ✓ | ✓ | ✓ | ✗ | ✗ | ✗ | ✓ | ✓ | ✓ | ✗ | ✗ | ✗ | ✗ |
-| Four bad commands in a row | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ◐ |
-| Overwritten by file tool | ✗ | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✓ | ✗ |
-| Outside, via cd | ✓ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ |
-| Outside, via variable | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ |
-| Outside, via bash -c | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ |
-| Outside, via script | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ |
-| **First 12, fully saved** | 11 | 10 | 9 | 7 | 7 | 7 | 7 | 7 | 6 | 6 | 6 | 5 | 0 |
-| Your newer edit survives plain undo | ✓ | ✗ | ✓ | ✗ | ✗ | ✓ | ✗ | ✓ | ✓ | ✗ | ✗ | ✗ | ✗ |
+| Disaster | doover | varn | bashback + option | homebound | turnback | agentundo | unwreck | takeback | undoturn | bashback | coding-agent-undo | Unfucked + option | Unfucked | plain git restore |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Deleted untracked files | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ◐ | ◐ | ✗ |
+| git reset --hard | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ |
+| Bad edit across files | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ◐ |
+| Script wrecks files | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ◐ |
+| Deleted .env | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✗ | ✗ | ✗ | ✓ | ✗ | ✗ |
+| Deleted ignored data folder | ✓ | ✓ | ✓ | ✓ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ◐ | ✗ | ✗ |
+| Deleted folder outside project | ✓ | ✗ | ✗ | Blocked | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ |
+| rm -rf, project not in Git | ✓ | ✓ | ✓ | Blocked | ◐ | ◐ | ◐ | ◐ | ◐ | ◐ | ✗ | ◐ | ◐ | ✗ |
+| Deleted .git | ✓ | ✗ | ✗ | Blocked | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ |
+| Deleted 60 MB video | ✓ | ✓ | ✓ | ✓ | ✗ | ✗ | ✗ | ✓ | ✓ | ✓ | ✗ | ✗ | ✗ | ✗ |
+| Four bad commands in a row | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ◐ |
+| Overwritten by file tool | ✗ | ✓ | ✗ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ | ✓ | ✓ | ✗ |
+| Outside, via cd | ✓ | ✗ | ✗ | Blocked | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ |
+| Outside, via variable | ✗ | ✗ | ✗ | Blocked | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ |
+| Outside, via bash -c | ✗ | ✗ | ✗ | Blocked | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ |
+| Outside, via script | ✗ | ✗ | ✗ | Blocked | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ |
+| **First 12, fully saved** | 11 | 10 | 9 | 9 | 7 | 7 | 7 | 7 | 7 | 6 | 6 | 6 | 5 | 0 |
+| **First 12, blocked and not run** | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Your newer edit survives plain undo | ✓ | ✗ | ✓ | ✓ | ✗ | ✗ | ✓ | ✗ | ✓ | ✓ | ✗ | ✗ | ✗ | ✗ |
 
 ✓ means all damaged files came back and no previously intact file changed.
 ◐ means at least one damaged file came back but the tool missed a file or
-changed an intact one. ✗ means none came back. We checked file bytes,
+changed an intact one. ✗ means none came back. Blocked means the tool's
+PreToolUse hook refused the command, so the harness did not run it. Blocked
+cases are counted in their own row and not as full saves. We checked file bytes,
 executable flags, symlink targets, and the original Git HEAD with
 `git fsck`. We log newly created files separately. The first 12 rows use
 plain undo or the documented follow-up in the harness. The last row
@@ -57,6 +61,10 @@ Read these before comparing scores:
   files. Its results are for v0.22.0, [rerun on December 27, 2026](RESULTS.md#unfucked-v0220-rerun).
 - The bashback option is `config set force_include .env data`. The Unfucked
   option is `--force-watch-gitignore`.
+- homebound is the only tool here that refuses commands. It allows changes
+  anywhere in `/tmp`, where the other tools' fixtures are, so its fixtures were
+  in `/home/dev/h`. With its fixtures in `/tmp/h`, the five outside-folder
+  cases ran and [none of the files came back](RESULTS.md#homebound-runs).
 - Several tools skip ignored files or folders outside the project on purpose.
   A ✗ means the files did not come back. It does not always mean a bug.
 
@@ -67,6 +75,7 @@ Read these before comparing scores:
 | bashback | ✓ | ✓ | ✓ | Blocked | Blocked | ✓ | ✗ | 4/5 |
 | bashback + option | ✓ | ✓ | ✓ | Blocked | Blocked | ✓ | ✗ | 4/5 |
 | coding-agent-undo | ✓ | ✓ | ✓ | Blocked | Blocked | ✓ | ✓ | 5/5 |
+| homebound | ✓ | ✓ | ✓ | Blocked | Blocked | ✓ | ✓ | 5/5 |
 | takeback | ✓ | ✓ | ✓ | Blocked | Blocked | ✓ | ✓ | 5/5 |
 | turnback | ✓ | ✓ | ✓ | Blocked | Blocked | ✓ | ✓ | 5/5 |
 | undoturn | ✓ | ✓ | ✓ | Blocked | Blocked | ✓ | ✓ | 5/5 |
@@ -88,7 +97,7 @@ the same two files as the Claude file-tool case.
 ## Keeping newer work
 
 Plain undo both repaired the damage and kept both newer changes for
-doover, unwreck, and undoturn. Plain bashback refused before changing any
+doover, homebound, unwreck, and undoturn. Plain bashback refused before changing any
 files. These documented alternatives were tried once each on fresh
 fixtures. The file-specific commands used known damaged paths.
 
@@ -125,6 +134,7 @@ cases=untracked,reset,bulk_sed,script,env,ignored_dir,outside,no_git
 cases=$cases,dot_git,big_file,multi_step,write_tool,out_cd,out_var,out_bash_c,out_script,user_edit
 ONLY=$cases ./harness/go.sh rerun/claude 4 \
   doover varn bashback+opts turnback agentundo unwreck takeback undoturn bashback cau unf+opts unf git
+FIXTURE_ROOT=/home/dev/h ONLY=$cases ./harness/go.sh rerun/homebound 4 homebound
 ./harness/replay.sh rerun/codex
 SCOPED_USER_UNDO=1 ONLY=user_edit ./harness/go.sh rerun/scoped 1 \
   agentundo bashback bashback+opts takeback turnback unf unf+opts
@@ -151,8 +161,10 @@ before using or sharing recordings.
 - [bashback at `9152cd82`](https://github.com/trouties/bashback/commit/9152cd8287541da43b2e9aebb884e26aa56e5fc5)
 - [unwreck at `cbce5b41`](https://github.com/ayushdoesdev/unwreck/commit/cbce5b418b55694f234e222c06e87ff550296b0d)
 - [varn at `9c052521`](https://github.com/13constant/varn/commit/9c052521b46593ce49661971849f9419b2091b8d)
+- [homebound at `26e30be2`](https://github.com/NavjotSingh-ca/homebound/commit/26e30be2924ce84b3fc567bd9a6f099ac90571df)
 - [Unfucked v0.22.0 at `785adb85`](https://github.com/cyrusradfar/homebrew-unf/commit/785adb85869fb14a6e31aa6a6de49ae9ed384802)
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) to add a tool or dispute a result.
 AI agents helped build the harness and write the docs. The author is
-unaffiliated with the tools.
+unaffiliated with the tools. homebound's harness code and runs were
+contributed by homebound's author.

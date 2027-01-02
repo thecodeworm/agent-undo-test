@@ -21,6 +21,7 @@ wait_batch() {
 for tool in "$@"; do
     docker run --rm --network none --cap-drop ALL --security-opt no-new-privileges \
         --pids-limit 800 -e "CLI_TIMEOUT=${CLI_TIMEOUT:-60}" -e "SCOPED_USER_UNDO=${SCOPED_USER_UNDO:-0}" \
+        -e "FIXTURE_ROOT=${FIXTURE_ROOT:-/tmp/h}" \
         -v "$PWD/harness:/harness:ro" "${IMAGE:-undotest}" \
         python3 -I /harness/run.py "$tool" "$threads" "${ONLY:-}" \
         > "$out/$tool.json" 2> "$out/$tool.err" &

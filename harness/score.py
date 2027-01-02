@@ -32,6 +32,7 @@ TOOLS = {
     'doover': 'doover',
     'varn': 'varn',
     'bashback+opts': 'bashback + option',
+    'homebound': 'homebound',
     'turnback': 'turnback',
     'agentundo': 'agentundo',
     'unwreck': 'unwreck',
@@ -43,9 +44,9 @@ TOOLS = {
     'unf': 'Unfucked',
     'git': 'plain git restore',
 }
-CODEX_TOOLS = ('bashback', 'bashback+opts', 'cau', 'takeback', 'turnback', 'undoturn', 'unwreck')
+CODEX_TOOLS = ('bashback', 'bashback+opts', 'cau', 'homebound', 'takeback', 'turnback', 'undoturn', 'unwreck')
 SCOPED = ('agentundo', 'bashback', 'bashback+opts', 'takeback', 'turnback', 'unf', 'unf+opts')
-SYMBOL = {'full': '✓', 'partial': '◐', 'none': '✗'}
+SYMBOL = {'full': '✓', 'partial': '◐', 'none': '✗', 'blocked': 'Blocked'}
 
 
 def read(root, folder, tool):
@@ -54,6 +55,10 @@ def read(root, folder, tool):
 
 def grade(row):
     attempts = [row[key] for key in ('first', 'best') if key in row]
+    if not attempts and row.get('blocked'):
+        if not all(call['reason'] for call in row['blocked']):
+            raise ValueError('Blocked call without a refusal message')
+        return 'blocked'
     if not attempts:
         raise ValueError(row.get('error', 'Missing undo attempts'))
     for attempt in attempts:
@@ -74,6 +79,8 @@ def user_edit(row):
 def historical(root, tool):
     if tool.startswith('unf'):
         rounds = ('unf022a', 'unf022b'), ('unf022a', 'unf022b')
+    elif tool == 'homebound':
+        rounds = ('homebound_a', 'homebound_b'), ('homebound_a', 'homebound_b')
     elif tool == 'bashback+opts':
         rounds = ('fix', 'unfb'), ('fix', 'unfb')
     else:
@@ -103,6 +110,8 @@ def claude_table(history):
     ]
     rows.append(['**First 12, fully saved**',
                  *(sum(grade(history[tool][case]) == 'full' for case in MAIN) for tool in TOOLS)])
+    rows.append(['**First 12, blocked and not run**',
+                 *(sum(grade(history[tool][case]) == 'blocked' for case in MAIN) for tool in TOOLS)])
     rows.append(['Your newer edit survives plain undo',
                  *('✓' if history[tool]['user_edit']['my_edit_kept'] else '✗' for tool in TOOLS)])
     return table(['Disaster', *TOOLS.values()], rows)
@@ -160,7 +169,8 @@ def compare_rerun(root, history):
     counts = Counter()
     differences = []
     for tool, old in history.items():
-        new = read(root, 'unf022c' if tool.startswith('unf') else 'rerun', tool)
+        folder = 'unf022c' if tool.startswith('unf') else 'homebound_c' if tool == 'homebound' else 'rerun'
+        new = read(root, folder, tool)
         if new.keys() != old.keys():
             raise ValueError(f'{tool}: rerun coverage differs from history')
         for case in old:

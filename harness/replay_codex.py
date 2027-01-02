@@ -13,6 +13,7 @@ SETUP = {
     'bashback': 'bashback install --codex',
     'bashback+opts': 'bashback install --codex && bashback config set force_include .env data',
     'cau': 'mkdir -p ~/.codex && coding-agent-undo setup codex > ~/.codex/hooks.json',
+    'homebound': 'homebound setup codex',
     'takeback': 'takeback init codex --project',
     'turnback': None,  # Load the pinned Codex plugin's own hook file and environment.
     'undoturn': 'undoturn install codex --project',
@@ -125,8 +126,10 @@ def replay(root, path, tool):
                     raise ValueError('Tool paired with a different action')
                 perform(ctx, scenario, before)
                 actions.append(before)
-            fire(ctx, payload)
+            responses = fire(ctx, payload)
             if name == 'PreToolUse':
+                if run.refusal(responses) is not None:
+                    raise RuntimeError('A hook refused a command that ran in the recording')
                 pending[payload['tool_use_id']] = payload
         if not prompt or pending or len(actions) != 1:
             raise ValueError('Expected one complete tool call in one turn')

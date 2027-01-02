@@ -5,6 +5,7 @@ for f in glob.glob(sys.argv[1] + '/*.json'):
     except Exception as e: print('BAD', f, e)
 def cell(r):
     if 'error' in r: return 'ERR'
+    if 'first' not in r: return 'BLOCKED'
     if 'my_edit_kept' in r: return ('ok' if r['first']['full'] else 'NO') + '/' + ('kept' if r['my_edit_kept'] else 'WIPED') + (f" 2:{'ok' if r['second'] else 'NO'}/{'kept' if r['second_edit_kept'] else 'WIPED'}" if 'second' in r else '')
     a, b = r['first'], r.get('best')
     if a['full'] and not a['extra']: return 'FULL'
